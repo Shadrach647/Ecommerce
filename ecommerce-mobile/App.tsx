@@ -1,20 +1,21 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { TailwindProvider } from 'nativewind';
+import "@/global.css";
+import { GluestackUIProvider } from './components/ui/gluestack-ui-provider';
+import { View, Text } from 'react-native';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Hello World i'm back to my happy place</Text>
-      <StatusBar style="auto" />
-    </View>
+    <TailwindProvider>
+      <GluestackUIProvider mode="light">
+        <View className="flex-1 justify-center items-center bg-background-light dark:bg-background-dark">
+          <Text className="text-primary-500 dark:text-primary-100">
+            Hello World
+          </Text>
+        </View>
+      </GluestackUIProvider>
+    </TailwindProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+
